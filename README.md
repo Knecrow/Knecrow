@@ -83,7 +83,7 @@
       <p align="center"><code>Flutter</code> • <code>Dart</code> • <code>Firebase</code> • <code>Gemini AI</code></p>
       <p align="center">
         <a href="https://github.com/Knecrow/Aumbra"><b>Code</b></a> &nbsp;|&nbsp;
-        <a href="https://github.com/Knecrow/Aumbra/releases/latest"><b>Download APK</b></a>
+        <a href="https://github.com/Knecrow/Aumbra/releases/tag/v0.1.0-beta"><b>Download APK</b></a>
       </p>
     </td>
   </tr>
