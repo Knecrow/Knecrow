@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="12" viewBox="0 0 800 12">
+  <defs>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#00E5FF"/>
+      <stop offset="0.7" stop-color="#FF2A85"/>
+      <stop offset="1" stop-color="#FF2A85" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-300%" width="120%" height="700%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+  <rect x="0" y="5" width="800" height="2" fill="url(#line)" filter="url(#glow)"/>
+  <rect x="0" y="5.5" width="800" height="1" fill="url(#line)"/>
+  <rect x="-120" y="5.5" width="120" height="1" fill="url(#shine)">
+    <animate attributeName="x" from="-120" to="800" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="396" y="2" width="8" height="8" fill="#120E24" stroke="#00E5FF" stroke-width="1.5" transform="rotate(45 400 6)"/>
+</svg>
