@@ -83,8 +83,8 @@ def generate_svg(total, curr, longest, output_path):
   <!-- Current Streak Section -->
   <g transform="translate(247, 95)" text-anchor="middle">
     <circle cx="0" cy="-30" r="26" fill="#1B1536" stroke="#00E5FF" stroke-width="2"/>
-    <path d="M-6 -22 C-6 -34 6 -32 6 -40 C10 -34 8 -22 -6 -22 Z" fill="#FF2A85"/>
-    <text y="-22" fill="#00E5FF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="28" font-weight="700">{curr}</text>
+    <path d="M-6 -22 C-6 -34 6 -32 6 -40 C10 -34 8 -22 -6 -22 Z" fill="#FF2A85" stroke="#120E24" stroke-width="3" paint-order="stroke" transform="translate(0, -36)"/>
+    <text y="-30" dominant-baseline="central" fill="#00E5FF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="{28 if curr < 100 else 20}" font-weight="700">{curr}</text>
     <text y="15" fill="#00E5FF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700">Current Streak</text>
     <text y="35" fill="#00E5FF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Active Streak Days</text>
   </g>
