@@ -14,24 +14,10 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-Website-00E5FF?style=for-the-badge&logo=google-chrome&logoColor=black)](https://knecrow.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/syed-nahian)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:syednahian906@gmail.com)
-[![Profile Views](https://komarev.com/ghpvc/?username=knecrow&label=Profile%20Views&color=00e5ff&style=for-the-badge)](https://github.com/Knecrow)
+
+Based in Dhaka, Bangladesh &nbsp;•&nbsp; Building projects and learning every day
 
 </div>
-
-<img src="assets/divider.svg" width="100%" alt="" />
-
-### About Me
-
-```text
-╭─────────────────────────────────────────────────────────────────╮
-│ USER         : Syed Nahian Siam                                 │
-│ LOCATION     : Dhaka, Bangladesh                                │
-│ ROLE         : CS Student & Software Developer                  │
-│ FOCUS        : Flutter • Dart • Python • Web • AI               │
-│ PORTFOLIO    : https://knecrow.github.io/                       │
-│ STATUS       : Building projects and learning every day         │
-╰─────────────────────────────────────────────────────────────────╯
-```
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -88,10 +74,7 @@
 ### Tech Stack
 
 <p align="center">
-  <b>Languages</b><br/>
-  <img src="https://skillicons.dev/icons?i=dart,python,js,ts,java,html,css&perline=7&theme=dark" alt="Dart, Python, JavaScript, TypeScript, Java, HTML, CSS" /><br/><br/>
-  <b>Frameworks, Tools & Databases</b><br/>
-  <img src="https://skillicons.dev/icons?i=flutter,nextjs,react,django,firebase,postgres,sqlite,git,github,vscode&perline=10&theme=dark" alt="Flutter, Next.js, React, Django, Firebase, PostgreSQL, SQLite, Git, GitHub, VS Code" />
+  <img src="https://skillicons.dev/icons?i=dart,flutter,python,django,js,ts,react,nextjs,java,html,css,firebase,postgres,sqlite,git,github,vscode&perline=9&theme=dark" alt="Dart, Flutter, Python, Django, JavaScript, TypeScript, React, Next.js, Java, HTML, CSS, Firebase, PostgreSQL, SQLite, Git, GitHub, VS Code" />
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="" />
@@ -101,8 +84,6 @@
 <div align="center">
   <img src="https://github-readme-stats.anuraghazra1.vercel.app/api?username=Knecrow&show_icons=true&bg_color=120E24&title_color=00E5FF&icon_color=00E5FF&text_color=E0E6ED&border_color=00E5FF&hide_border=false&count_private=true" alt="Knecrow GitHub Stats" width="49%" />
   <img src="assets/streak.svg" alt="GitHub Streak Stats" width="49%" />
-  <br/>
-  <img src="https://github-readme-stats.anuraghazra1.vercel.app/api/top-langs/?username=Knecrow&layout=compact&card_width=495&hide=html&bg_color=120E24&title_color=00E5FF&text_color=E0E6ED&border_color=00E5FF&hide_border=false" alt="Top Languages" width="49%" />
 </div>
 
 <br/>
@@ -114,5 +95,3 @@
     <img alt="Knecrow 3D Contribution Graph" src="profile-3d-contrib/profile-night-view.svg">
   </picture>
 </div>
-
-<img src="assets/divider.svg" width="100%" alt="" />
