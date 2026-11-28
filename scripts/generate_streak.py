@@ -1,46 +1,44 @@
+import json
+import os
+import sys
 import urllib.request
-import re
 from datetime import datetime, timedelta
+from pathlib import Path
 
-def get_contributions(username):
-    url = f"https://github.com/users/{username}/contributions"
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            html = resp.read().decode('utf-8')
-    except Exception as e:
-        print(f"Error fetching contributions: {e}")
-        return [], 0
+QUERY = """query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+  }
+}"""
 
-    # Extract dates and counts or levels
-    # Pattern looks for tooltips or data-date with count
-    days = []
-    # Find all table cells with data-date
-    pattern = re.compile(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*>.*?(\d+|No)\s+contribution', re.DOTALL)
-    matches = pattern.findall(html)
-    
-    if not matches:
-        # Fallback regex for data-level
-        fallback_pattern = re.compile(r'data-date="(\d{4}-\d{2}-\d{2})"')
-        dates = fallback_pattern.findall(html)
-        levels = re.findall(r'data-level="(\d+)"', html)
-        for i, d in enumerate(dates):
-            lvl = int(levels[i]) if i < len(levels) else 0
-            cnt = 1 if lvl > 0 else 0
-            days.append((datetime.strptime(d, "%Y-%m-%d").date(), cnt))
-    else:
-        for d_str, count_str in matches:
-            d = datetime.strptime(d_str, "%Y-%m-%d").date()
-            cnt = 0 if count_str == 'No' else int(count_str)
-            days.append((d, cnt))
-            
+def get_contributions(username, token):
+    body = json.dumps({"query": QUERY, "variables": {"login": username}}).encode()
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        headers={"Authorization": f"bearer {token}", "User-Agent": "streak-card"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.load(resp)
+    if data.get("errors") or not data.get("data", {}).get("user"):
+        raise RuntimeError(f"GitHub API error: {data.get('errors')}")
+
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    days = [
+        (datetime.strptime(d["date"], "%Y-%m-%d").date(), d["contributionCount"])
+        for w in cal["weeks"] for d in w["contributionDays"]
+    ]
     days.sort(key=lambda x: x[0])
-    total_contribs = sum(c for _, c in days)
-    return days, total_contribs
+    return days, cal["totalContributions"]
 
 def calculate_streaks(days):
     if not days:
-        return 0, 0, "No contributions"
+        return 0, 0
         
     day_map = {d: c for d, c in days}
     today = datetime.now().date()
@@ -105,7 +103,11 @@ def generate_svg(total, curr, longest, output_path):
     print(f"Generated {output_path}")
 
 if __name__ == "__main__":
-    days, total = get_contributions("Knecrow")
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        sys.exit("GITHUB_TOKEN is not set")
+    # Fail loudly instead of overwriting a good card with zeros.
+    days, total = get_contributions("Knecrow", token)
     curr, longest = calculate_streaks(days)
-    generate_svg(total, curr, longest, "d:/projects/github/Knecrow-repo/assets/streak.svg")
-    generate_svg(total, curr, longest, "d:/projects/github/assets/streak.svg")
+    out = Path(__file__).resolve().parent.parent / "assets" / "streak.svg"
+    generate_svg(total, curr, longest, out)

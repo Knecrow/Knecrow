@@ -2,6 +2,8 @@ name: Update Streak Stats
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
   push:
     branches:
       - main
@@ -21,6 +23,8 @@ jobs:
 
       - name: Generate Streak SVG
         run: python scripts/generate_streak.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit and Push
         run: |
